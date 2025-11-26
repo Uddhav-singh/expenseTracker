@@ -1,0 +1,8 @@
+# Replace AWS Access Key
+AKIA -> REMOVED_KEY
+
+# Replace AWS Secret Key (part of it to avoid exposing the whole)
+AWSSECRET -> REMOVED_KEY
+
+# Replace Azure Entra ID Token (use partial match)
+eyJ -> REMOVED_TOKEN

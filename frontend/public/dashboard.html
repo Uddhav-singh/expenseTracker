@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="../css/homeStyle.css" />
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Expense Income Tracker</h1>
+    <!-- Download Expenses -->
+    <button id="downloadBtn" onclick="downloadData()">Download Expenses</button>
+  </header>
+  <main>
+    <!-- Leaderboard -->
+    <h3 id="isPremiumUser"></h3>
+    <button id="buyPremiumBtn">Buy Premium</button>
+    <button id="leaderBoard">Show Leaderboard</button>
+    <ul id="leaderboardList"></ul>
+
+    <!-- Expense Form -->
+    <form id="expenseForm">
+      <label for="amount">Expense Amount:</label>
+      <input type="number" id="amount" required />
+      <label for="description">Description:</label>
+      <input type="text" id="description" required />
+      <label for="category">Category:</label>
+      <select id="category">
+        <option value="Groceries">Groceries</option>
+        <option value="Fuel">Fuel</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Clothing">Clothing</option>
+      </select>
+      <button type="submit">Add Expense</button>
+    </form>
+
+    <!-- Items Per Page -->
+    <div>
+      <label for="numExpenses">Expense Per Page:</label>
+      <input type="number" id="numExpenses" min="1" max="50" />
+      <button id="setNumExpensesBtn">Set</button>
+    </div>
+
+    <!-- Expense List -->
+    <ul id="expenseList"></ul>
+     <!-- Pagination Controls -->
+     <div class="pagination-controls">
+        <button id="prevPageBtn" disabled>Previous Page</button>
+        <button id="nextPageBtn" disabled>Next Page</button>
+      </div>
+
+    
+
+    
+
+   
+  </main>
+  <!-- razorpay api integartion -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

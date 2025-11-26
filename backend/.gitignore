@@ -1,0 +1,10 @@
+# Ignore .env file
+backend/.env
+.env
+
+
+
+# Node modules
+backend/node_modules
+node_modules
+

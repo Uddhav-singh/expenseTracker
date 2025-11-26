@@ -1,0 +1,185 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>log In</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="nav-left">
+          <h1>Expense Tracker</h1>
+        </div>
+        <div class="nav-right">
+          <a href="signup.html">Signup</a>
+          <a href="aboutUs.html">About Us</a>
+        </div>
+      </nav>
+      
+    </header>
+    
+    <form id="loginForm">
+      <div class="sign-up">
+        <h1>Log In</h1>
+       
+      
+        <label for="email">Email</label><br><br>
+        <input type="text" name="email" id="email" required /><br><br>
+      
+        <label for="password">Password</label><br>
+        <input type="password" name="password" id="password" required /><br><br>
+        <button type="submit">Log In</button><br><br>
+        <button id="showForgotPasswordForm" type="button">forgot passowrd</button>
+       </div>
+       
+    </form>
+
+    <form id="forgotPasswordForm" style="display: none;">
+      <div class="sign-up">
+        <h1>Forgot Password</h1>
+        <label for="forgotEmail">Email</label><br />
+        <input type="text" name="forgotEmail" id="forgotEmail" required /><br />
+        <button type="button" id="sendResetEmail">Send Reset Email</button>
+        <button id="cancelForgotPassword" type="button">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+
+  <script>
+    document.getElementById('showForgotPasswordForm').addEventListener('click', () => {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('forgotPasswordForm').style.display = 'block';
+      });
+    
+      document.getElementById('cancelForgotPassword').addEventListener('click', () => {
+        document.getElementById('forgotPasswordForm').style.display = 'none';
+        document.getElementById('loginForm').style.display = 'block';
+      });
+
+      document.getElementById('sendResetEmail').addEventListener('click', async () => {
+        const email = document.getElementById('forgotEmail').value;
+
+        try {
+          await axios.post('http://localhost:3000/password/forgotpassword', { email });
+          alert('Password reset email sent');
+        } catch (error) {
+          console.error('Error sending reset email:', error);
+          alert('Error sending reset email');
+        }
+      });
+
+
+      // Log in form submission
+    document.getElementById('loginForm')?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  try {
+        const response = await axios.post('http://localhost:3000/user/login', { email, password });
+        
+        const { token } = response.data; // Ensure API response includes username
+        localStorage.setItem('token', token);
+        // localStorage.setItem('email', email); // Save username in localStorage
+        window.location.href = 'dashboard.html';
+        
+      } catch (error) {
+        alert('Error logging in');
+        console.error(error);
+    }
+});
+  </script>
+  </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="nav-left">
+          <h1>Expense Tracker</h1>
+        </div>
+        <div class="nav-right">
+          <a href="signup.html">Signup</a>
+          
+        </div>
+      </nav>
+    </header>
+
+    <form id="loginForm">
+      <div>
+        <h1>Log In</h1>
+        <label for="email">Email</label><br />
+        <input type="text" name="email" id="email" required /><br />
+        <label for="password">Password</label><br />
+        <input type="password" name="password" id="password" required /><br />
+        <button type="submit">Log In</button><br />
+        <button id="showForgotPasswordForm" type="button">Forgot Password</button>
+      </div>
+    </form>
+
+    <form id="forgotPasswordForm" style="display: none;">
+      <div>
+        <h1>Forgot Password</h1>
+        <label for="forgotEmail">Email</label><br />
+        <input type="text" name="forgotEmail" id="forgotEmail" required /><br />
+        <button type="button" id="sendResetEmail">Send Reset Email</button>
+        <button id="cancelForgotPassword" type="button">Cancel</button>
+      </div>
+    </form>
+
+    <script>
+      document.getElementById('showForgotPasswordForm').addEventListener('click', () => {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('forgotPasswordForm').style.display = 'block';
+      });
+
+      document.getElementById('cancelForgotPassword').addEventListener('click', () => {
+        document.getElementById('forgotPasswordForm').style.display = 'none';
+        document.getElementById('loginForm').style.display = 'block';
+      });
+
+      document.getElementById('sendResetEmail').addEventListener('click', async () => {
+        const email = document.getElementById('forgotEmail').value;
+        try {
+          await axios.post('http://localhost:3000/password/forgotpassword', { email });
+          alert('Password reset email sent');
+        } catch (error) {
+          console.error('Error sending reset email:', error.response?.data || error);
+          alert('Error sending reset email');
+        }
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        try {
+          const response = await axios.post('http://localhost:3000/user/login', { email, password });
+          const { token } = response.data;
+          localStorage.setItem('token', token);
+          window.location.href = 'dashboard.html';
+        } catch (error) {
+          alert('Error logging in');
+          console.error(error);
+        }
+      });
+    </script>
+  </body>
+</html>
+
